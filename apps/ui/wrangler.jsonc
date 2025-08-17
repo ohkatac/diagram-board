@@ -1,0 +1,79 @@
+/**
+ * For more details on how to configure Wrangler, refer to:
+ * https://developers.cloudflare.com/workers/wrangler/configuration/
+ */
+{
+	"$schema": "node_modules/wrangler/config-schema.json",
+	// ← デフォルト（= --env 未指定）は staging 扱いにするため、名前を -stg に
+	"compatibility_date": "2025-08-16",
+	"compatibility_flags": ["nodejs_als"],
+	"pages_build_output_dir": ".svelte-kit/cloudflare",
+	"observability": {
+		"enabled": true
+	},
+
+	/**
+	 * ===== Default (= staging) bindings & vars =====
+	 * ※ UI は基本 API Worker を叩くだけ。D1/R2 は API 側でバインド。
+	 *   必要なら Pages Functions から AI を直接叩けるように ai バインディングだけ用意。
+	 */
+	// Workers AI（必要なければ削除可）
+	"ai": { "binding": "AI" },
+
+	"name": "diagramboard-ui-dev",
+
+	// Service Bindings: UI → API（staging 名の Worker を想定）
+	// ここはあなたの API Worker 名に合わせて置き換えてください。
+	"services": [{ "binding": "API", "service": "diagramboard-api-stg" }],
+
+	// UI で使う環境変数（例）
+  "vars": {
+    "ENV": "dev",
+  },
+
+	/**
+	 * ===== Environments =====
+	 */
+	"env": {
+		"staging": {
+			"name": "diagramboard-ui-stg",
+			"d1_databases": [
+				{
+					"binding": "DB",
+					"database_name": "diagramboard_stg",
+					"database_id": "eb0d403f-d157-484c-a217-747d1cfdb6c9"
+				}
+			],
+			"r2_buckets": [
+				{ "binding": "diagramboard_exports_stg", "bucket_name": "diagramboard-exports-stg" }
+			],
+
+			// Staging API Worker 名に切り替え
+			"services": [{ "binding": "API", "service": "diagramboard-api-stg" }],
+			// Staging環境用の変数
+			"vars": {
+				"ENV": "staging"
+			}
+		},
+		"production": {
+			"name": "diagramboard-ui",
+			"d1_databases": [
+				{
+					"binding": "DB",
+					"database_name": "diagramboard_prod",
+					"database_id": "54deb14e-10d0-4dac-a301-1e05eaf8117f"
+				}
+			],
+			"r2_buckets": [
+				{ "binding": "diagramboard_exports_prod", "bucket_name": "diagramboard-exports-prod" }
+			],
+
+			// 本番の API Worker 名に切り替え
+			"services": [{ "binding": "API", "service": "diagramboard-api" }],
+			// 本番用の環境変数
+			"vars": {
+				"ENV": "production"
+			}
+		}
+	}
+}

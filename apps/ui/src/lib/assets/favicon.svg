@@ -1,0 +1,30 @@
+<svg width="256" height="256" viewBox="0 0 256 256" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="DiagramBoard">
+  <title>DiagramBoard</title>
+  <defs>
+    <linearGradient id="db-grad" x1="32" y1="16" x2="224" y2="240" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#6366F1"></stop>
+      <stop offset="1" stop-color="#06B6D4"></stop>
+    </linearGradient>
+    <!-- 角をきれいに見せるための内側影（控えめ） -->
+    <filter id="db-soft" x="-10%" y="-10%" width="120%" height="120%">
+      <feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="#000000" flood-opacity="0.08"></feDropShadow>
+    </filter>
+  </defs>
+
+  <!-- 背景（丸角） -->
+  <rect x="8" y="8" width="240" height="240" rx="56" fill="url(#db-grad)"></rect>
+
+  <!-- 図（ノード＆エッジ） -->
+  <g filter="url(#db-soft)" stroke="#FFFFFF" stroke-width="14" stroke-linecap="round" stroke-linejoin="round">
+    <!-- エッジ -->
+    <path d="M84 84 L172 84"></path>
+    <path d="M84 84 L116 172"></path>
+    <!-- 斜めの有向エッジ（矢印は三角形で） -->
+    <path d="M172 84 L120 168"></path>
+    <path d="M128 176 L120 168 L132 168 Z" fill="#FFFFFF" stroke="none"></path>
+    <!-- ノード -->
+    <circle cx="84" cy="84" r="14" fill="#FFFFFF" stroke="none"></circle>
+    <circle cx="172" cy="84" r="14" fill="#FFFFFF" stroke="none"></circle>
+    <circle cx="116" cy="172" r="14" fill="#FFFFFF" stroke="none"></circle>
+  </g>
+</svg>

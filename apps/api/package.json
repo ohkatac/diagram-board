@@ -1,0 +1,21 @@
+{
+	"name": "api",
+	"type": "module",
+	"scripts": {
+		"dev": "wrangler dev --local --env=staging --port=8787",
+		"deploy": "wrangler deploy --minify",
+		"cf-typegen": "wrangler types --env-interface CloudflareBindings"
+	},
+	"dependencies": {
+		"@cloudflare/ai": "1.2.2",
+		"hono": "4.9.2",
+		"yaml": "2.8.1",
+		"zod": "4.0.17"
+	},
+	"devDependencies": {
+		"@cloudflare/workers-types": "4.20250816.0",
+		"@types/node": "24.3.0",
+		"typescript": "5.9.2",
+		"wrangler": "4.30.0"
+	}
+}
