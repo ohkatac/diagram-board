@@ -1,0 +1,1739 @@
+This file is a merged representation of a subset of the codebase, containing specifically included files and files not matching ignore patterns, combined into a single document by Repomix.
+
+<file_summary>
+This section contains a summary of this file.
+
+<purpose>
+This file contains a packed representation of a subset of the repository's contents that is considered the most important context.
+It is designed to be easily consumable by AI systems for analysis, code review,
+or other automated processes.
+</purpose>
+
+<file_format>
+The content is organized as follows:
+1. This summary section
+2. Repository information
+3. Directory structure
+4. Repository files (if enabled)
+5. Multiple file entries, each consisting of:
+  - File path as an attribute
+  - Full contents of the file
+</file_format>
+
+<usage_guidelines>
+- This file should be treated as read-only. Any changes should be made to the
+  original repository files, not this packed version.
+- When processing this file, use the file path to distinguish
+  between different files in the repository.
+- Be aware that this file may contain sensitive information. Handle it with
+  the same level of security as you would the original repository.
+</usage_guidelines>
+
+<notes>
+- Some files may have been excluded based on .gitignore rules and Repomix's configuration
+- Binary files are not included in this packed representation. Please refer to the Repository Structure section for a complete list of file paths, including binary files
+- Only files matching these patterns are included: src/**
+- Files matching these patterns are excluded: **/worker-configuration.d.ts
+- Files matching patterns in .gitignore are excluded
+- Files matching default ignore patterns are excluded
+- Files are sorted by Git change count (files with more changes are at the bottom)
+</notes>
+
+</file_summary>
+
+<directory_structure>
+src/
+  lib/
+    assets/
+      app-header.svg
+      favicon.svg
+    components/
+      canvas/
+        D2View.svelte
+        EditorCanvas.svelte
+      layout/
+        Header.svelte
+        NavBar.svelte
+      panels/
+        inspector/
+          ContainerInspector.svelte
+          EdgeInspector.svelte
+          InspectorHost.svelte
+          NodeInspector.svelte
+        sections/
+          shared/
+            AddEdgeDialog.svelte
+          ElementList.svelte
+          GlobalSettings.svelte
+        SidebarLeft.svelte
+        SidebarRight.svelte
+      DiagramEditor.svelte
+    d2/
+      d2doc.ts
+    state/
+      doc.store.ts
+      selection.store.ts
+    index.ts
+  routes/
+    api/
+      [...path]/
+        +server.ts
+    +layout.svelte
+    +page.svelte
+    page.svelte.spec.ts
+  app.d.ts
+  app.html
+  demo.spec.ts
+</directory_structure>
+
+<files>
+This section contains the contents of the repository's files.
+
+<file path="src/lib/assets/app-header.svg">
+<svg width="256" height="256" viewBox="0 0 256 256" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="DiagramBoard">
+  <title>DiagramBoard</title>
+  <defs>
+    <linearGradient id="db-grad" x1="32" y1="16" x2="224" y2="240" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#6366F1"></stop>
+      <stop offset="1" stop-color="#06B6D4"></stop>
+    </linearGradient>
+    <!-- 角をきれいに見せるための内側影（控えめ） -->
+    <filter id="db-soft" x="-10%" y="-10%" width="120%" height="120%">
+      <feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="#000000" flood-opacity="0.08"></feDropShadow>
+    </filter>
+  </defs>
+
+  <!-- 背景（丸角） -->
+  <rect x="8" y="8" width="240" height="240" rx="56" fill="url(#db-grad)"></rect>
+
+  <!-- 図（ノード＆エッジ） -->
+  <g filter="url(#db-soft)" stroke="#FFFFFF" stroke-width="14" stroke-linecap="round" stroke-linejoin="round">
+    <!-- エッジ -->
+    <path d="M84 84 L172 84"></path>
+    <path d="M84 84 L116 172"></path>
+    <!-- 斜めの有向エッジ（矢印は三角形で） -->
+    <path d="M172 84 L120 168"></path>
+    <path d="M128 176 L120 168 L132 168 Z" fill="#FFFFFF" stroke="none"></path>
+    <!-- ノード -->
+    <circle cx="84" cy="84" r="14" fill="#FFFFFF" stroke="none"></circle>
+    <circle cx="172" cy="84" r="14" fill="#FFFFFF" stroke="none"></circle>
+    <circle cx="116" cy="172" r="14" fill="#FFFFFF" stroke="none"></circle>
+  </g>
+</svg>
+</file>
+
+<file path="src/lib/assets/favicon.svg">
+<svg width="256" height="256" viewBox="0 0 256 256" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="DiagramBoard">
+  <title>DiagramBoard</title>
+  <defs>
+    <linearGradient id="db-grad" x1="32" y1="16" x2="224" y2="240" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#6366F1"></stop>
+      <stop offset="1" stop-color="#06B6D4"></stop>
+    </linearGradient>
+    <!-- 角をきれいに見せるための内側影（控えめ） -->
+    <filter id="db-soft" x="-10%" y="-10%" width="120%" height="120%">
+      <feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="#000000" flood-opacity="0.08"></feDropShadow>
+    </filter>
+  </defs>
+
+  <!-- 背景（丸角） -->
+  <rect x="8" y="8" width="240" height="240" rx="56" fill="url(#db-grad)"></rect>
+
+  <!-- 図（ノード＆エッジ） -->
+  <g filter="url(#db-soft)" stroke="#FFFFFF" stroke-width="14" stroke-linecap="round" stroke-linejoin="round">
+    <!-- エッジ -->
+    <path d="M84 84 L172 84"></path>
+    <path d="M84 84 L116 172"></path>
+    <!-- 斜めの有向エッジ（矢印は三角形で） -->
+    <path d="M172 84 L120 168"></path>
+    <path d="M128 176 L120 168 L132 168 Z" fill="#FFFFFF" stroke="none"></path>
+    <!-- ノード -->
+    <circle cx="84" cy="84" r="14" fill="#FFFFFF" stroke="none"></circle>
+    <circle cx="172" cy="84" r="14" fill="#FFFFFF" stroke="none"></circle>
+    <circle cx="116" cy="172" r="14" fill="#FFFFFF" stroke="none"></circle>
+  </g>
+</svg>
+</file>
+
+<file path="src/lib/components/canvas/D2View.svelte">
+<script lang="ts">
+	import { browser } from '$app/environment';
+	import { onMount } from 'svelte';
+
+	export let source = ''; // D2 テキスト
+	export let layout: 'dagre' | 'elk' = 'dagre'; // レイアウト
+	export let themeID: number = 0; // 0: Light
+	export let sketch = false; // 手書き風
+
+	// ズーム/パン（シンプル実装）
+	export let zoom = 1;
+	export let pan = { x: 0, y: 0 };
+
+	let svg = '';
+	let d2: any;
+	let viewport: HTMLDivElement;
+
+	async function render() {
+		if (!browser || !source) {
+			svg = '';
+			return;
+		}
+		const { D2 } = await import('@terrastruct/d2');
+		d2 ||= new D2();
+		const { diagram, renderOptions } = await d2.compile(source, { layout });
+		svg = await d2.render(diagram, { ...renderOptions, themeID, sketch, salt: 'diagramboard' });
+		// レンダ後にフィット（初回のみ軽め）
+		if (zoom === 1 && pan.x === 0 && pan.y === 0) fit();
+	}
+	
+	function setTransform() {
+		const stage = viewport?.querySelector('.stage') as HTMLDivElement | null;
+		if (stage) stage.style.transform = `translate(${pan.x}px, ${pan.y}px) scale(${zoom})`;
+	}
+
+	$: (source, layout, themeID, sketch, render());
+	
+  // ★ 依存が変わるたび確実に再描画（micro デバウンス）
+  $: (async () => { await Promise.resolve(); await render(); })();
+
+	$: setTransform();
+
+	// ざっくりフィット
+	function fit() {
+		const wrap = viewport;
+		const svgEl = wrap?.querySelector('svg') as SVGSVGElement | null;
+		if (!wrap || !svgEl) return;
+		const bb = svgEl.getBBox();
+		const scaleX = (wrap.clientWidth - 40) / (bb.width || 1);
+		const scaleY = (wrap.clientHeight - 40) / (bb.height || 1);
+		zoom = Math.max(0.2, Math.min(1.5, Math.min(scaleX, scaleY)));
+		pan = {
+			x: (wrap.clientWidth - bb.width * zoom) / 2 - bb.x * zoom,
+			y: (wrap.clientHeight - bb.height * zoom) / 2 - bb.y * zoom
+		};
+		setTransform();
+	}
+
+	// マウス操作
+	let dragging = false,
+		last = { x: 0, y: 0 };
+	function onPointerDown(e: PointerEvent) {
+		dragging = true;
+		last = { x: e.clientX, y: e.clientY };
+		(e.target as Element).setPointerCapture(e.pointerId);
+	}
+	function onPointerMove(e: PointerEvent) {
+		if (!dragging) return;
+		pan = { x: pan.x + (e.clientX - last.x), y: pan.y + (e.clientY - last.y) };
+		last = { x: e.clientX, y: e.clientY };
+		setTransform();
+	}
+	function onPointerUp() {
+		dragging = false;
+	}
+	function onWheel(e: WheelEvent) {
+		e.preventDefault();
+		const delta = Math.sign(e.deltaY) * -0.1;
+		const nz = Math.max(0.2, Math.min(2, zoom + delta));
+		// カーソル中心ズーム
+		const rect = viewport.getBoundingClientRect();
+		const cx = e.clientX - rect.left,
+			cy = e.clientY - rect.top;
+		pan = { x: cx - (cx - pan.x) * (nz / zoom), y: cy - (cy - pan.y) * (nz / zoom) };
+		zoom = nz;
+		setTransform();
+	}
+
+	// 外から呼べる操作
+	export function zoomIn() {
+		zoom = Math.min(2, zoom + 0.1);
+		setTransform();
+	}
+	export function zoomOut() {
+		zoom = Math.max(0.2, zoom - 0.1);
+		setTransform();
+	}
+	export function resetView() {
+		zoom = 1;
+		pan = { x: 0, y: 0 };
+		setTransform();
+	}
+
+	onMount(render);
+</script>
+
+<div
+	class="viewport"
+	bind:this={viewport}
+	on:wheel={onWheel}
+	on:pointerdown={onPointerDown}
+	on:pointermove={onPointerMove}
+	on:pointerup={onPointerUp}
+	on:pointercancel={onPointerUp}
+>
+	<div class="stage">
+		<div class="svg">
+			{#if typeof svg === 'string'}
+				{@html svg}
+			{:else}
+				<!-- 初期はなにも出さない -->
+			{/if}
+		</div>
+	</div>
+</div>
+
+<style>
+	.viewport {
+		position: relative;
+		width: 100%;
+		height: 100%;
+		overflow: hidden;
+		background: #fafafa;
+		border: 1px solid #e5e7eb;
+		border-radius: 10px;
+	}
+	.stage {
+		transform-origin: 0 0;
+		will-change: transform;
+	}
+	.svg :global(svg) {
+		display: block;
+	}
+</style>
+</file>
+
+<file path="src/lib/components/canvas/EditorCanvas.svelte">
+<script lang="ts">
+	import { doc } from '$lib/state/doc.store';
+	import { toD2, type D2Doc } from '$lib/d2/d2doc';
+	import D2View from '$lib/components/canvas/D2View.svelte';
+	import { derived } from 'svelte/store';
+
+	export let activeTab: 'edit' | 'src' = 'edit';
+
+	// ★ doc を“ちゃんと購読”して D2 文字列を生成（デバウンス付き）
+	function debounce<T>(ms: number, fn: (v: T, set: (v: string) => void) => void) {
+		let t: any;
+		return (v: T, set: (v: string) => void) => {
+			clearTimeout(t);
+			t = setTimeout(() => fn(v, set), ms);
+		};
+	}
+	const d2srcStore = derived(
+		doc,
+		(d, set) => {
+			// 100ms デバウンスで連打更新に強く
+			debounce(100, (v: D2Doc, s) => s(toD2(v)))(d, set);
+		},
+		''
+	);
+
+	// 購読用
+	let d2src = '';
+	const unsub = d2srcStore.subscribe((v) => (d2src = v));
+	// Svelteは自動でunsubscribeするので明示不要
+</script>
+
+{#if activeTab === 'src'}
+	<section class="src"><pre>{d2src}</pre></section>
+{:else}
+	<section class="canvas">
+		<D2View source={d2src} layout="elk" themeID={0} sketch={false} />
+	</section>
+{/if}
+
+<style>
+	.src,
+	.canvas {
+		height: 95%;
+		border-radius: 10px;
+		background: #fff;
+	}
+	.canvas {
+		padding: 6px;
+		background: #e5e7eb;
+	}
+	pre {
+		margin: 0;
+		white-space: pre-wrap;
+	}
+</style>
+</file>
+
+<file path="src/lib/components/layout/Header.svelte">
+<script>
+	import icon from '$lib/assets/app-header.svg';
+</script>
+
+<div class="wrap">
+	<div class="left">
+		<a href="/"><img src={icon} alt="Cat" /></a>
+	</div>
+	<div class="right">
+		<a href="/login">Login</a>
+	</div>
+</div>
+
+<style>
+	.wrap {
+		height: 100%;
+		display: flex;
+		align-items: center;
+		justify-content: space-between;
+		padding: 0 12px;
+	}
+	.left {
+		display: flex;
+		align-items: center;
+		gap: 8px;
+    height: 100%;
+
+    a {
+      height: 100%;
+      img { 
+        height: 100%;
+        width: auto;
+      }
+    }
+	}
+	.right a {
+		text-decoration: none;
+		color: #2563eb;
+	}
+</style>
+</file>
+
+<file path="src/lib/components/layout/NavBar.svelte">
+<script lang="ts">
+  export let activeTab: 'edit' | 'src' = 'edit';
+  const set = (n: 'edit'|'src') => activeTab = n;
+</script>
+
+<div class="tabs">
+  <button class:selected={activeTab==='edit'} on:click={() => set('edit')}>Editor</button>
+  <button class:selected={activeTab==='src'}  on:click={() => set('src')}>D2 Source</button>
+</div>
+
+<style>
+  .tabs { height: 100%; display:flex; gap:6px; align-items:center; padding: 0 8px; }
+  button { font-size: 13px; padding: 4px 8px; border: 1px solid #e5e7eb; background:#fff; border-radius: 6px; }
+  button.selected { background:#eef2ff; border-color:#c7d2fe; }
+</style>
+</file>
+
+<file path="src/lib/components/panels/inspector/ContainerInspector.svelte">
+<!-- apps/ui/src/lib/components/panels/inspector/ContainerInspector.svelte -->
+<script lang="ts">
+  import { doc } from '$lib/state/doc.store';
+  import { get } from 'svelte/store';
+  export let id: string;
+
+  $: d = get(doc);
+  $: g = d.containers?.find(c => c.id === id);
+
+  function setLabel(v: string) {
+    doc.update(x => ({ ...x, containers: (x.containers ?? []).map(c => c.id===id ? { ...c, label: v } : c) }));
+  }
+  function removeChild(cid: string) {
+    doc.update(x => ({ ...x, containers: (x.containers ?? []).map(c => c.id===id ? { ...c, children: c.children.filter(a => a!==cid) } : c) }));
+  }
+  function addChild(nid: string) {
+    if (!nid) return;
+    doc.update(x => {
+      const arr = (x.containers ?? []).map(c => c.id===id ? { ...c, children: c.children.includes(nid) ? c.children : [...c.children, nid] } : c);
+      return { ...x, containers: arr };
+    });
+  }
+  function deleteContainer() {
+    doc.update(x => ({ ...x, containers: (x.containers ?? []).filter(c => c.id!==id) }));
+  }
+
+  $: available = d.nodes.map(n => n.id).filter(nid => !g?.children.includes(nid));
+</script>
+
+{#if !g}
+  <p>Container not found.</p>
+{:else}
+  <h3>Container</h3>
+  <sl-input label="ID" value={g.id} disabled></sl-input>
+  <sl-input label="Label" value={g.label ?? ''} on:sl-input={(e:any)=> setLabel(e.target.value)}></sl-input>
+
+  <sl-divider></sl-divider>
+  <h4>Children</h4>
+  {#if g.children.length === 0}<p style="opacity:.7">No children</p>{/if}
+  {#each g.children as cid (cid)}
+    <div class="row">
+      <code>{cid}</code>
+      <sl-button
+        size="small"
+        variant="danger"
+        type="button"
+        role="button"
+        tabindex="0"
+        on:click={() => removeChild(cid)}
+        on:keydown={(e: KeyboardEvent) => { if (e.key === 'Enter' || e.key === ' ') { removeChild(cid); } }}
+      >Remove</sl-button>
+    </div>
+  {/each}
+
+  <div class="add">
+    <sl-select placeholder="Add node…" on:sl-change={(e:any)=> addChild(String(e.target.value))}>
+      {#each available as nid (nid)}<sl-option value={nid}>{nid}</sl-option>{/each}
+    </sl-select>
+  </div>
+
+  <sl-divider></sl-divider>
+  <sl-button
+    variant="danger"
+    on:click={deleteContainer}
+    on:keydown={(e: KeyboardEvent) => { if (e.key === 'Enter' || e.key === ' ') { deleteContainer(); } }}
+    type="button"
+    role="button"
+    tabindex="0"
+  >Delete Container</sl-button>
+{/if}
+
+<style>
+  .row { display:grid; grid-template-columns: 1fr auto; align-items:center; gap:8px; padding:4px 0; }
+  .add { margin-top: 8px; }
+</style>
+</file>
+
+<file path="src/lib/components/panels/inspector/EdgeInspector.svelte">
+<!-- apps/ui/src/lib/components/panels/inspector/EdgeInspector.svelte -->
+<script lang="ts">
+  import { doc } from '$lib/state/doc.store';
+  import { get } from 'svelte/store';
+  import type { D2Edge } from '$lib/d2/d2doc';
+  export let index: number;
+
+  $: d = get(doc);
+  $: e = d.edges[index] as D2Edge | undefined;
+  $: nodes = d.nodes.map(n => n.id);
+
+  function set<K extends keyof D2Edge>(key: K, v: D2Edge[K]) {
+    doc.update(x => ({ ...x, edges: x.edges.map((ee,i) => i===index ? { ...ee, [key]: v } as D2Edge : ee) }));
+  }
+</script>
+
+{#if !e}
+  <p>Edge not found.</p>
+{:else}
+  <h3>Edge</h3>
+
+  <sl-select label="Kind" value={e.kind ?? '->'} on:sl-change={(ev:any)=> set('kind', ev.target.value)}>
+    <sl-option value="--">-- (undirected)</sl-option>
+    <sl-option value="->">-&gt; (forward)</sl-option>
+    <sl-option value="<-">&lt;- (backward)</sl-option>
+    <sl-option value="<->">&lt;-&gt; (both)</sl-option>
+  </sl-select>
+
+  <sl-select label="From" value={e.from} on:sl-change={(ev:any)=> set('from', ev.target.value)}>
+    {#each nodes as nid (nid)}<sl-option value={nid}>{nid}</sl-option>{/each}
+  </sl-select>
+
+  <sl-select label="To" value={e.to} on:sl-change={(ev:any)=> set('to', ev.target.value)}>
+    {#each nodes as nid (nid)}<sl-option value={nid}>{nid}</sl-option>{/each}
+  </sl-select>
+
+  <sl-input label="Label" value={e.label ?? ''} on:sl-input={(ev:any)=> set('label', ev.target.value)}></sl-input>
+{/if}
+</file>
+
+<file path="src/lib/components/panels/inspector/InspectorHost.svelte">
+<!-- apps/ui/src/lib/components/panels/inspector/InspectorHost.svelte -->
+<script lang="ts">
+	import { selection } from '$lib/state/selection.store';
+	import ContainerInspector from './ContainerInspector.svelte';
+	import NodeInspector from './NodeInspector.svelte';
+	import EdgeInspector from './EdgeInspector.svelte';
+</script>
+
+{#if $selection.kind === 'container'}
+	<ContainerInspector id={$selection.id} />
+{:else if $selection.kind === 'node'}
+	<!-- shape により差し替え。NodeInspector 内で class/sql_table を検出して注意書き表示あり -->
+	<NodeInspector id={$selection.id} />
+{:else if $selection.kind === 'edge'}
+	<EdgeInspector index={$selection.index} />
+{:else}
+	<p style="opacity:.7">Select an element from the left.</p>
+{/if}
+</file>
+
+<file path="src/lib/components/panels/inspector/NodeInspector.svelte">
+<script lang="ts">
+  import { doc } from '$lib/state/doc.store';
+  import type { D2Doc, D2Node, D2Shape } from '$lib/d2/d2doc';
+
+  export let id: string;
+
+  $: d = $doc as D2Doc;
+  $: node = d.nodes.find(n => n.id === id);
+
+  if (!node) {
+    console.warn('Node not found:', id);
+  }
+
+  function patchNode(fn:(n:D2Node)=>D2Node) {
+    doc.update(x => ({ ...x, nodes: x.nodes.map(n => n.id===id ? fn({ ...n }) : n) }));
+  }
+
+  // ID rename（エッジ・コンテナ参照も追従）
+  let newId = id;
+  function renameId() {
+    const target = newId.trim();
+    if (!node || !target || target === id) return;
+    if (d.nodes.some(n => n.id === target)) return; // 重複回避
+    doc.update(x => ({
+      ...x,
+      nodes: x.nodes.map(n => n.id===id ? ({ ...n, id: target }) : n),
+      edges: x.edges.map(e => ({
+        ...e,
+        from: e.from === id ? target : e.from,
+        to:   e.to   === id ? target : e.to
+      })),
+      containers: (x.containers ?? []).map(c => ({ ...c, children: c.children.map(ch => ch===id ? target : ch) }))
+    }));
+  }
+
+  function setLabel(v:string){ patchNode(n => ({ ...n, label: v })); }
+
+  // shape は ExtraShape（class/sql_table）含む
+  function setShape(v: D2Shape){ patchNode(n => ({ ...n, shape: v })); }
+</script>
+
+{#if !node}
+  <p style="opacity:.7">Node not found.</p>
+{:else}
+  <div class="sec">
+    <sl-input label="ID" value={newId} on:sl-input={(e:any)=> newId = e.target.value }></sl-input>
+    <!-- svelte-ignore a11y_click_events_have_key_events -->
+    <!-- svelte-ignore a11y_no_static_element_interactions -->
+    <sl-button size="small" on:click={renameId} disabled={newId.trim()===id}>Rename</sl-button>
+
+    <sl-input label="Label" value={node.label ?? ''} on:sl-input={(e:any)=> setLabel(e.target.value)}></sl-input>
+
+    <sl-select label="Shape" value={node.shape ?? ''} hoist on:sl-change={(e:any)=> setShape(e.target.value as D2Shape)}>
+      <sl-option value="">(auto)</sl-option>
+      <sl-option value="rectangle">rectangle</sl-option>
+      <sl-option value="rounded">rounded</sl-option>
+      <sl-option value="circle">circle</sl-option>
+      <sl-option value="oval">oval</sl-option>
+      <sl-option value="diamond">diamond</sl-option>
+      <sl-option value="hexagon">hexagon</sl-option>
+      <sl-option value="cloud">cloud</sl-option>
+      <sl-option value="stadium">stadium</sl-option>
+      <sl-option value="cylinder">cylinder</sl-option>
+      <!-- ExtraShape: D2 では特別扱いしないが UI 選択肢として残す -->
+      <sl-divider></sl-divider>
+      <sl-option value="class">class (UI only)</sl-option>
+      <sl-option value="sql_table">sql_table (UI only)</sl-option>
+    </sl-select>
+  </div>
+{/if}
+
+<style>
+  .sec { display:grid; gap:8px; }
+  sl-input::part(base), sl-select::part(base){ inline-size:100%; }
+</style>
+</file>
+
+<file path="src/lib/components/panels/sections/shared/AddEdgeDialog.svelte">
+<script lang="ts">
+	import { doc } from '$lib/state/doc.store';
+	import type { D2Doc } from '$lib/d2/d2doc';
+	import { createEventDispatcher } from 'svelte';
+
+	// 親 → 子 一方向で制御する open フラグ
+	export let open = false;
+
+	const dispatch = createEventDispatcher();
+	$: d = $doc as D2Doc;
+
+	// 階層ピッカー用データ
+	$: groups = {
+		Containers: (d.containers ?? []).map((c) => ({ id: c.id, label: c.label ?? c.id })),
+		Nodes: d.nodes
+			.filter((n) => !n.shape || (n.shape !== 'class' && n.shape !== 'sql_table'))
+			.map((n) => ({ id: n.id, label: n.label ?? n.id })),
+		Classes: d.nodes
+			.filter((n) => n.shape === 'class')
+			.map((n) => ({ id: n.id, label: (n as any).classDef?.name ?? n.id })),
+		'SQL Tables': d.nodes
+			.filter((n) => n.shape === 'sql_table')
+			.map((n) => ({ id: n.id, label: (n as any).table?.name ?? n.id }))
+	};
+
+	let kind: '--' | '->' | '<-' | '<->' = '->';
+	let fromId = '';
+	let toId = '';
+
+	const reset = () => {
+		kind = '->';
+		fromId = '';
+		toId = '';
+	};
+	const close = () => {
+		if (open) {
+			open = false; // 自身の見た目を閉じる
+			dispatch('closed'); // 親に「閉じた」を通知（親側 state も同期させる）
+		}
+	};
+
+	function confirm() {
+		const f = fromId.trim(),
+			t = toId.trim();
+		if (!f || !t || f === t) return;
+		doc.update((x) => {
+			if (x.edges.some((e) => e.from === f && e.to === t && (e.kind ?? '->') === kind)) return x;
+			return { ...x, edges: [...x.edges, { from: f, to: t, kind }] };
+		});
+		reset();
+		close();
+	}
+</script>
+
+<sl-dialog
+	label="Add Edge"
+	{open}
+	on:sl-show={() => {
+		/* 開いた通知が必要なら dispatch('opened') など */
+	}}
+	on:sl-after-hide={() => {
+		reset();
+		close();
+	}}
+	on:sl-request-close={(e: CustomEvent<{ source: 'close-button' | 'keyboard' | 'overlay' }>) => {
+		// デフォで閉じる。禁止したい場合は e.preventDefault()
+		// ここでは閉じる → state 同期
+		close();
+	}}
+	style="--width: 480px"
+>
+	<div class="form">
+		<sl-select hoist label="Kind" value={kind} on:sl-change={(e: any) => (kind = e.target.value)}>
+			<sl-option value="--"><sl-icon name="dash-lg"></sl-icon>(undirected)</sl-option>
+			<sl-option value="->"><sl-icon name="arrow-right"></sl-icon> (forward)</sl-option>
+			<sl-option value="<-"><sl-icon name="arrow-left"></sl-icon> (backward)</sl-option>
+			<sl-option value="<->"><sl-icon name="arrows"></sl-icon> (both)</sl-option>
+		</sl-select>
+
+		<div class="picker">
+			<!-- svelte-ignore a11y_label_has_associated_control -->
+			<label>From</label>
+			<sl-tree
+				selection="single"
+				class="tree"
+				on:sl-selection-change={(e: any) => {
+					const el = e.detail.selection?.[0] as HTMLElement | undefined;
+					fromId = el?.dataset?.id ?? '';
+				}}
+			>
+				{#each Object.entries(groups) as [g, items] (g)}
+					<sl-tree-item expanded
+						>{g}
+						{#each items as it (it.id)}
+							<sl-tree-item data-id={it.id}>{it.label}</sl-tree-item>
+						{/each}
+					</sl-tree-item>
+				{/each}
+			</sl-tree>
+		</div>
+
+		<div class="picker">
+			<!-- svelte-ignore a11y_label_has_associated_control -->
+			<label>To</label>
+			<sl-tree
+				selection="single"
+				class="tree"
+				on:sl-selection-change={(e: any) => {
+					const el = e.detail.selection?.[0] as HTMLElement | undefined;
+					toId = el?.dataset?.id ?? '';
+				}}
+			>
+				{#each Object.entries(groups) as [g, items] (g)}
+					<sl-tree-item expanded
+						>{g}
+						{#each items as it (it.id)}
+							<sl-tree-item data-id={it.id}>{it.label}</sl-tree-item>
+						{/each}
+					</sl-tree-item>
+				{/each}
+			</sl-tree>
+		</div>
+	</div>
+
+	<!-- svelte-ignore a11y_click_events_have_key_events -->
+	<!-- svelte-ignore a11y_no_static_element_interactions -->
+	<sl-button slot="footer" variant="neutral" on:click={close}>Cancel</sl-button>
+	<!-- svelte-ignore a11y_click_events_have_key_events -->
+	<!-- svelte-ignore a11y_no_static_element_interactions -->
+	<sl-button
+		slot="footer"
+		variant="primary"
+		on:click={confirm}
+		disabled={!fromId || !toId || fromId === toId}>Add</sl-button
+	>
+</sl-dialog>
+
+<style>
+	.form {
+		display: grid;
+		gap: 12px;
+	}
+	.picker {
+		display: grid;
+		gap: 6px;
+	}
+	.tree {
+		border: 1px solid #e5e7eb;
+		border-radius: 8px;
+		padding: 6px;
+		max-height: 220px;
+		overflow: auto;
+	}
+	sl-select::part(base) {
+		inline-size: 100%;
+	}
+</style>
+</file>
+
+<file path="src/lib/components/panels/sections/ElementList.svelte">
+<script lang="ts">
+	import { doc } from '$lib/state/doc.store';
+	import { selection } from '$lib/state/selection.store';
+	import AddEdgeDialog from './shared/AddEdgeDialog.svelte';
+	import type { D2Doc } from '$lib/d2/d2doc';
+
+	// ストア購読（$doc で再描画）
+	$: d = $doc as D2Doc;
+	$: nodesBasic = d.nodes.filter(
+		(n) => !n.shape || (n.shape !== 'class' && n.shape !== 'sql_table')
+	);
+	$: containers = d.containers ?? [];
+	$: edges = d.edges;
+
+	function nextId(base: string, exists: (id: string) => boolean) {
+		let i = 1,
+			id = `${base}${i}`;
+		while (exists(id)) {
+			i++;
+			id = `${base}${i}`;
+		}
+		return id;
+	}
+
+	function addNode(kind: 'node' | 'class' | 'sql') {
+		doc.update((x) => {
+			const id = nextId(kind === 'class' ? 'Cls' : kind === 'sql' ? 'Tbl' : 'N', (t) =>
+				x.nodes.some((n) => n.id === t)
+			);
+			const newNode =
+				kind === 'class'
+					? ({ id, shape: 'class', classDef: { name: id, fields: [], methods: [] } } as const)
+					: kind === 'sql'
+						? ({ id, shape: 'sql_table', table: { name: id, columns: [] } } as const)
+						: ({ id, label: id } as const);
+			return { ...x, nodes: [...x.nodes, newNode] };
+		});
+	}
+	function removeNode(id: string) {
+		doc.update((x) => ({
+			...x,
+			nodes: x.nodes.filter((n) => n.id !== id),
+			edges: x.edges.filter((e) => e.from !== id && e.to !== id),
+			containers: (x.containers ?? []).map((g) => ({
+				...g,
+				children: g.children.filter((c) => c !== id)
+			}))
+		}));
+	}
+	function addContainer() {
+		doc.update((x) => ({
+			...x,
+			containers: [
+				...(x.containers ?? []),
+				{ id: nextId('C', (t) => (x.containers ?? []).some((c) => c.id === t)), children: [] }
+			]
+		}));
+	}
+	function removeContainer(id: string) {
+		doc.update((x) => ({ ...x, containers: (x.containers ?? []).filter((c) => c.id !== id) }));
+	}
+	function removeEdge(i: number) {
+		doc.update((x) => ({ ...x, edges: x.edges.filter((_, j) => j !== i) }));
+	}
+
+	// Add Edge モーダル制御（親→子 一方向）
+	let showEdgeDialog = false;
+	const openAddEdge = () => (showEdgeDialog = true);
+	const onDialogClosed = () => (showEdgeDialog = false);
+</script>
+
+<!-- Add Edge ダイアログ：open は一方向、閉じたら closed を受けて同期 -->
+<AddEdgeDialog open={showEdgeDialog} on:closed={onDialogClosed} />
+
+<sl-menu class="block">
+	<!-- Nodes -->
+	<sl-menu-label>Nodes</sl-menu-label>
+	{#each nodesBasic as n (n.id)}
+		<!-- svelte-ignore a11y_click_events_have_key_events -->
+		<!-- svelte-ignore a11y_no_static_element_interactions -->
+		<sl-menu-item on:click={() => selection.set({ kind: 'node', id: n.id })}>
+			<div class="label">{n.label ?? n.id}</div>
+			<span slot="suffix">
+				<sl-button
+					size="small"
+					variant="text"
+					circle
+					on:click|stopPropagation={() => removeNode(n.id)}>×</sl-button
+				>
+			</span>
+		</sl-menu-item>
+	{/each}
+	<!-- svelte-ignore a11y_click_events_have_key_events -->
+	<!-- svelte-ignore a11y_no_static_element_interactions -->
+	<sl-menu-item class="add" on:click={() => addNode('node')}>+ Node</sl-menu-item>
+
+	<sl-divider></sl-divider>
+
+	<!-- Edges -->
+	<sl-menu-label>Edges</sl-menu-label>
+	{#each edges as e, i (i)}
+		<!-- svelte-ignore a11y_click_events_have_key_events -->
+		<!-- svelte-ignore a11y_no_static_element_interactions -->
+		<sl-menu-item on:click={() => selection.set({ kind: 'edge', index: i })}>
+			<div class="label">{e.kind ?? '->'} {e.from} → {e.to}</div>
+			<span slot="suffix">
+				<sl-button size="small" variant="text" circle on:click|stopPropagation={() => removeEdge(i)}
+					>×</sl-button
+				>
+			</span>
+		</sl-menu-item>
+	{/each}
+	<!-- svelte-ignore a11y_click_events_have_key_events -->
+	<!-- svelte-ignore a11y_no_static_element_interactions -->
+	<sl-menu-item class="add" on:click={openAddEdge}>+ Add Edge…</sl-menu-item>
+
+	<sl-divider></sl-divider>
+
+	<!-- Container -->
+	<sl-menu-label>Container</sl-menu-label>
+	{#each containers as g (g.id)}
+		<!-- svelte-ignore a11y_click_events_have_key_events -->
+		<!-- svelte-ignore a11y_no_static_element_interactions -->
+		<sl-menu-item on:click={() => selection.set({ kind: 'container', id: g.id })}>
+			<div class="label">{g.label ?? g.id}</div>
+			<span slot="suffix">
+				<sl-button
+					size="small"
+					variant="text"
+					circle
+					on:click|stopPropagation={() => removeContainer(g.id)}>×</sl-button
+				>
+			</span>
+		</sl-menu-item>
+	{/each}
+	<!-- svelte-ignore a11y_click_events_have_key_events -->
+	<!-- svelte-ignore a11y_no_static_element_interactions -->
+	<sl-menu-item class="add" on:click={addContainer}>+ Container</sl-menu-item>
+</sl-menu>
+
+<style>
+	.block {
+		width: 100%;
+	}
+	.label {
+		overflow: hidden;
+		text-overflow: ellipsis;
+		white-space: nowrap;
+	}
+	sl-menu-item::part(base):hover {
+		background: #eef2ff;
+	}
+	sl-button[variant='text'][circle] {
+		font-weight: 700;
+	}
+</style>
+</file>
+
+<file path="src/lib/components/panels/sections/GlobalSettings.svelte">
+<script lang="ts">
+  import { doc } from '$lib/state/doc.store';
+  import { get } from 'svelte/store';
+
+  let direction = get(doc).direction ?? 'right';
+  let layout    = get(doc).layout    ?? 'elk';
+
+  // 入力のたびに即時反映（レンダリングは後述の EditorCanvas 修正で確実に追従）
+  $: doc.update(d => ({ ...d, direction, layout }));
+</script>
+
+<div class="sec">
+  <h4>Diagram</h4>
+
+  <sl-select label="Direction" value={direction} hoist
+    on:sl-change={(e:any)=> direction = e.target.value}>
+    <sl-option value="right">right</sl-option>
+    <sl-option value="left">left</sl-option>
+    <sl-option value="down">down</sl-option>
+    <sl-option value="up">up</sl-option>
+  </sl-select>
+
+  <sl-select label="Layout" value={layout} hoist
+    on:sl-change={(e:any)=> layout = e.target.value}>
+    <sl-option value="elk">elk</sl-option>
+    <sl-option value="dagre">dagre</sl-option>
+  </sl-select>
+</div>
+
+<style>
+  .sec { display:grid; gap:8px; }
+  sl-select::part(base) { inline-size: 100%; }
+</style>
+</file>
+
+<file path="src/lib/components/panels/SidebarLeft.svelte">
+<!-- apps/ui/src/lib/components/panels/SidebarLeft.svelte -->
+<script lang="ts">
+	import { ui } from '$lib/state/selection.store';
+	import ElementList from './sections/ElementList.svelte';
+
+	let leftCollapsed = false;
+	$: ui.update((s) => ({ ...s, leftCollapsed }));
+	const toggle = () => (leftCollapsed = !leftCollapsed);
+</script>
+
+<div class="wrap">
+	<div class="scroll">
+		<!-- svelte-ignore a11y_click_events_have_key_events -->
+		<!-- svelte-ignore a11y_no_static_element_interactions -->
+		<sl-icon-button
+			class="toggle"
+			size="small"
+			label="Toggle left sidebar"
+			name={leftCollapsed ? 'chevron-bar-right' : 'chevron-bar-left'}
+      style="font-size: 1.5rem;"
+			on:click={toggle}
+		></sl-icon-button>
+
+		{#if !leftCollapsed}
+			<ElementList />
+		{/if}
+	</div>
+</div>
+
+<style>
+	.wrap {
+		height: 96%;
+    border: solid var(--sl-panel-border-width) var(--sl-panel-border-color);
+		border-radius: 10px;
+		background: #fff;
+		display: flex;
+		flex-direction: column;
+	}
+	.scroll {
+		flex: 1;
+		overflow-y: auto;
+		overflow-x: hidden;
+		box-sizing: border-box;
+		min-width: 0;
+	}
+</style>
+</file>
+
+<file path="src/lib/components/panels/SidebarRight.svelte">
+<!-- apps/ui/src/lib/components/panels/SidebarRight.svelte -->
+<script lang="ts">
+	import InspectorHost from './inspector/InspectorHost.svelte';
+	import { ui } from '$lib/state/selection.store';
+	let rightCollapsed = false;
+	$: ui.update((s) => ({ ...s, rightCollapsed }));
+	function toggle() {
+		rightCollapsed = !rightCollapsed;
+	}
+</script>
+
+<div class="wrap" data-collapsed={rightCollapsed}>
+	<div class="head">
+		<!-- svelte-ignore a11y_click_events_have_key_events -->
+		<!-- svelte-ignore a11y_no_static_element_interactions -->
+		<sl-icon-button
+			class="toggle"
+			size="small"
+			label="Toggle left sidebar"
+			name={rightCollapsed ? 'chevron-bar-left' : 'chevron-bar-right'}
+			style="font-size: 1.5rem;"
+			on:click={toggle}
+		></sl-icon-button>
+	</div>
+	{#if !rightCollapsed}
+		<div class="scroll"><InspectorHost /></div>
+	{/if}
+</div>
+
+<style>
+	.wrap {
+		height: 96%;
+    border: solid var(--sl-panel-border-width) var(--sl-panel-border-color);
+		border-radius: 10px;
+		background: #fff;
+		display: flex;
+		flex-direction: column;
+		overflow: hidden;
+	}
+	.head {
+		display: flex;
+		align-items: center;
+		justify-content: space-between;
+		border-bottom: 1px solid #f1f5f9;
+		padding: 6px;
+		min-height: 32px;
+	}
+	.scroll {
+		overflow: auto;
+		padding: 8px;
+	}
+	.wrap[data-collapsed='true'] .head {
+		justify-content: center;
+		padding: 4px 2px;
+	}
+</style>
+</file>
+
+<file path="src/lib/components/DiagramEditor.svelte">
+<script lang="ts">
+	import D2View from '$lib/components/canvas/D2View.svelte';
+	import { toD2, type D2Doc } from '$lib/d2/d2doc';
+
+	export let doc: D2Doc;
+
+	let themeID = 0;
+	let sketch = false;
+	$: layout = doc.layout ?? 'dagre';
+
+	// ナビ折り畳み
+	let collapsed = false;
+
+	// エッジ作成フォーム
+	let edgeFrom = '';
+	let edgeTo = '';
+
+	// D2 ソース
+	$: d2src = toD2(doc);
+
+	// 編集アクション
+	function addNode() {
+		let i = 1,
+			id: string;
+		do {
+			id = `n${i++}`;
+		} while (doc.nodes.some((n) => n.id === id));
+		doc = { ...doc, nodes: [...doc.nodes, { id, label: `Node ${i - 1}` }] };
+	}
+	function removeNode(id: string) {
+		doc = {
+			...doc,
+			nodes: doc.nodes.filter((n) => n.id !== id),
+			edges: doc.edges.filter((e) => e.from !== id && e.to !== id)
+		};
+	}
+	function renameNode(id: string, label: string) {
+		doc = { ...doc, nodes: doc.nodes.map((n) => (n.id === id ? { ...n, label } : n)) };
+	}
+	function addEdge() {
+		if (!edgeFrom || !edgeTo || edgeFrom === edgeTo) return;
+		doc = { ...doc, edges: [...doc.edges, { from: edgeFrom, to: edgeTo }] };
+		edgeFrom = '';
+		edgeTo = '';
+	}
+	function removeEdge(idx: number) {
+		doc = { ...doc, edges: doc.edges.filter((_, i) => i !== idx) };
+	}
+
+	// D2View の操作
+	let view: D2View;
+</script>
+
+<div class="editor" class:collapsed>
+	<!-- 左ナビ（折り畳み可） -->
+	<aside class:collapsed>
+		<div class="nav-head">
+			<sl-button
+				size="small"
+				variant="default"
+				aria-label="Toggle sidebar"
+				role="button"
+				tabindex="0"
+				on:click={() => (collapsed = !collapsed)}
+				on:keydown={(e: KeyboardEvent) => {
+					if (e.key === 'Enter' || e.key === ' ') {
+						collapsed = !collapsed;
+						e.preventDefault();
+					}
+				}}
+			>
+				{collapsed ? '▶' : '◀'}
+			</sl-button>
+			{#if !collapsed}<strong>Tools</strong>{/if}
+		</div>
+
+		{#if !collapsed}
+			<div class="section">
+				<sl-button
+					variant="primary"
+					aria-label="Toggle sidebar"
+					role="button"
+					tabindex="0"
+					on:click={addNode}
+					on:keydown={(e: KeyboardEvent) => {
+						if (e.key === 'Enter' || e.key === ' ') {
+							addNode();
+							e.preventDefault();
+						}
+					}}
+					caret>+ Node</sl-button
+				>
+			</div>
+
+			<div class="section">
+				<label for="layout-select">Layout</label>
+				<sl-select
+					id="layout-select"
+					value={layout}
+					on:sl-change={(e: any) => (doc = { ...doc, layout: e.target.value })}
+				>
+					<sl-option value="dagre">dagre</sl-option>
+					<sl-option value="elk">elk</sl-option>
+				</sl-select>
+
+				<label for="theme-id-input">Theme ID</label>
+				<sl-input
+					id="theme-id-input"
+					type="number"
+					min="0"
+					value={String(themeID)}
+					on:sl-change={(e: any) => (themeID = +e.target.value)}
+				></sl-input>
+
+				<div class="row">
+					<sl-switch checked={sketch} on:sl-change={(e: any) => (sketch = e.target.checked)}
+						>Sketch</sl-switch
+					>
+				</div>
+
+				<div class="row">
+					<sl-button-group>
+						<sl-button
+							role="button"
+							tabindex="0"
+							on:click={() => view?.zoomOut()}
+							on:keydown={(e: KeyboardEvent) => {
+								if (e.key === 'Enter' || e.key === ' ') {
+									view?.zoomOut();
+									e.preventDefault();
+								}
+							}}>-</sl-button
+						>
+						<sl-button
+							role="button"
+							tabindex="0"
+							on:click={() => view?.resetView()}
+							on:keydown={(e: KeyboardEvent) => {
+								if (e.key === 'Enter' || e.key === ' ') {
+									view?.resetView();
+									e.preventDefault();
+								}
+							}}>Reset</sl-button
+						>
+						<sl-button
+							role="button"
+							tabindex="0"
+							on:click={() => view?.zoomIn()}
+							on:keydown={(e: KeyboardEvent) => {
+								if (e.key === 'Enter' || e.key === ' ') {
+									view?.zoomIn();
+									e.preventDefault();
+								}
+							}}>+</sl-button
+						>
+					</sl-button-group>
+				</div>
+			</div>
+
+			<div class="section">
+				<h4 style="margin:0 0 6px;">Add Edge</h4>
+				<sl-select
+					placeholder="from"
+					value={edgeFrom}
+					on:sl-change={(e: any) => (edgeFrom = e.target.value)}
+				>
+					{#each doc.nodes as n}<sl-option value={n.id}>{n.id}</sl-option>{/each}
+				</sl-select>
+				<sl-select
+					placeholder="to"
+					value={edgeTo}
+					on:sl-change={(e: any) => (edgeTo = e.target.value)}
+				>
+					{#each doc.nodes as n}<sl-option value={n.id}>{n.id}</sl-option>{/each}
+				</sl-select>
+				<sl-button
+					role="button"
+					tabindex="0"
+					on:click={addEdge}
+					on:keydown={(e: KeyboardEvent) => {
+						if (e.key === 'Enter' || e.key === ' ') {
+							addEdge();
+							e.preventDefault();
+						}
+					}}>Connect</sl-button
+				>
+			</div>
+
+			<div class="section">
+				<h4 style="margin:0 0 6px;">Nodes</h4>
+				{#each doc.nodes as n}
+					<div class="item">
+						<code>{n.id}</code>
+						<sl-input
+							value={n.label ?? ''}
+							placeholder="label"
+							on:sl-input={(e: any) => renameNode(n.id, e.target.value)}
+						></sl-input>
+						<sl-button
+							size="small"
+							variant="danger"
+							role="button"
+							tabindex="0"
+							on:click={() => removeNode(n.id)}
+							on:keydown={(e: KeyboardEvent) => {
+								if (e.key === 'Enter' || e.key === ' ') {
+									removeNode(n.id);
+									e.preventDefault();
+								}
+							}}>Delete</sl-button
+						>
+					</div>
+				{/each}
+			</div>
+
+			<div class="section">
+				<h4 style="margin:0 0 6px;">Edges</h4>
+				{#each doc.edges as e, i}
+					<div class="item">
+						<code>{e.from} → {e.to}</code>
+						<sl-button
+							size="small"
+							variant="danger"
+							role="button"
+							tabindex="0"
+							on:click={() => removeEdge(i)}
+							on:keydown={(e: KeyboardEvent) => {
+								if (e.key === 'Enter' || e.key === ' ') {
+									removeEdge(i);
+									e.preventDefault();
+								}
+							}}>Delete</sl-button
+						>
+					</div>
+				{/each}
+			</div>
+		{/if}
+	</aside>
+
+	<!-- 中央キャンバス -->
+	<section class="canvas">
+		<D2View bind:this={view} source={d2src} {layout} {themeID} {sketch} />
+	</section>
+</div>
+
+<style>
+	.editor {
+    --nav-col: max-content;
+    display: grid;
+    grid-template-columns: var(--nav-col) minmax(0, 1fr);
+    gap: 12px;
+    height: 100%;                /* ← ここを100%に */
+    transition: grid-template-columns .2s ease;
+  }
+  .editor.collapsed { --nav-col: 56px; }
+
+  aside {
+    border: 1px solid #e5e7eb; border-radius: 10px; padding: 10px;
+    background: #fff;
+    overflow-y: auto;             /* 縦のみスクロール */
+    overflow-x: hidden;           /* 横スクロール禁止 */
+    max-width: 360px;             /* 伸びすぎ防止（好みで調整） */
+  }
+
+  .canvas {
+    border: 1px solid #e5e7eb; border-radius: 10px;
+    background: #fafafa; overflow: hidden; height: 100%;
+  }
+
+  /* フォーム系は100%幅で横はみ出し防止 */
+  .section sl-select, .section sl-input, .section sl-button-group, .section sl-switch { width: 100%; }
+</style>
+</file>
+
+<file path="src/lib/d2/d2doc.ts">
+/** ========== D2 モデル（D2準拠。保存は .d2 生成） ========== */
+
+// 汎用ノード
+export type BaseShape =
+  | 'rectangle'
+  | 'rounded'
+  | 'circle'
+  | 'oval'
+  | 'diamond'
+  | 'hexagon'
+  | 'cloud'
+  | 'stadium'
+  | 'cylinder';
+
+// 「UIには出すが D2 では特別扱いしない」拡張 shape
+export type ExtraShape = 'class' | 'sql_table';
+
+// UI では両方見せるが、.d2 生成時は ExtraShape を Base と同様に扱う（= 特別処理しない）
+export type D2Shape = BaseShape | ExtraShape;
+
+export type D2Edge = { from: string; to: string; label?: string; kind?: '--' | '->' | '<-' | '<->' };
+
+export type D2Container = { id: string; label?: string; children: string[] };
+
+// ▼ ベーシックノードのみ（class/sql_table の専用フィールドは持たない）
+export type D2Node = {
+  id: string;
+  label?: string;
+  shape?: D2Shape;
+  className?: string; // .class 指定などの用途（任意）
+};
+
+export type D2Doc = {
+  title?: string;
+  direction?: 'right' | 'left' | 'down' | 'up';
+  layout?: 'dagre' | 'elk';
+  nodes: D2Node[];
+  edges: D2Edge[];
+  containers?: D2Container[];
+  classes?: Record<string, string>; // .class の宣言（オプション）
+};
+
+/** ========== .d2 生成 ========== */
+
+const esc = (s: string) => s.replace(/["]/g, '\\"');
+
+// ExtraShape は D2 では特別扱いしない（= shape 出力しない or 無視）
+function isBaseShape(s?: D2Shape): s is BaseShape {
+  return !!s && !['class', 'sql_table'].includes(s as string);
+}
+
+export function toD2(doc: D2Doc): string {
+  const out: string[] = [];
+  if (doc.title) out.push(`title: "${esc(doc.title)}"`);
+  if (doc.direction) out.push(`direction: ${doc.direction}`);
+
+  // 1) .class 定義（任意）
+  if (doc.classes && Object.keys(doc.classes).length) {
+    for (const [cls, def] of Object.entries(doc.classes)) {
+      out.push(`.${cls}: { ${def} }`);
+    }
+  }
+
+  // 2) コンテナに含まれるID集合
+  const contained = new Set<string>();
+  for (const g of doc.containers ?? []) for (const id of g.children) contained.add(id);
+
+  // 3) ノード出力（コンテナ内→ルート）
+  const emitNode = (n: D2Node, indent = '') => {
+    // ラベルだけの最短形
+    if (!n.shape && !n.className && n.label) {
+      out.push(`${indent}${n.id}: "${esc(n.label)}"`);
+      return;
+    }
+
+    // ブロックで出力
+    out.push(`${indent}${n.id}: {`);
+    if (n.label) out.push(`${indent}  label: "${esc(n.label)}"`);
+    if (isBaseShape(n.shape)) out.push(`${indent}  shape: ${n.shape}`); // ExtraShape は出力しない
+    if (n.className) out.push(`${indent}  class: ${n.className}`);
+    out.push(`${indent}}`);
+  };
+
+  // 3-1) コンテナ
+  for (const g of doc.containers ?? []) {
+    out.push(`${g.id}: ${g.label ? `"${esc(g.label)}"` : ''} {`.trim());
+    for (const cid of g.children) {
+      const n = doc.nodes.find((x) => x.id === cid);
+      if (n) emitNode(n, '  ');
+    }
+    out.push(`}`);
+  }
+
+  // 3-2) ルート直下
+  for (const n of doc.nodes) if (!contained.has(n.id)) emitNode(n);
+
+  // 4) エッジ
+  for (const e of doc.edges) {
+    const kind = e.kind ?? '->';
+    out.push(`${e.from} ${kind} ${e.to}${e.label ? `: "${esc(e.label)}"` : ''}`);
+  }
+
+  return out.join('\n');
+}
+</file>
+
+<file path="src/lib/state/doc.store.ts">
+// apps/ui/src/lib/state/doc.store.ts
+import { writable } from 'svelte/store';
+import type { D2Doc } from '$lib/d2/d2doc';
+
+// アプリの初期状態（Nodes 2 / Edge 1 / Container 1）
+export const initialDoc: D2Doc = {
+  direction: 'right',      // お好みで 'right' / 'down' など
+  layout: 'elk',           // 既定レイアウト（'dagre' でもOK）
+  nodes: [
+    { id: 'N1', label: 'Node 1' },
+    { id: 'N2', label: 'Node 2' }
+  ],
+  edges: [
+    { from: 'N1', to: 'N2', kind: '->' }
+  ],
+  containers: [
+    { id: 'C1', label: 'Group', children: ['N1', 'N2'] }
+  ]
+};
+
+export const doc = writable<D2Doc>(initialDoc);
+
+// ワンクリックで初期状態に戻すユーティリティ
+export const resetDoc = () => {
+  doc.set(structuredClone(initialDoc));
+}
+</file>
+
+<file path="src/lib/state/selection.store.ts">
+// apps/ui/src/lib/state/selection.store.ts
+import { writable } from 'svelte/store';
+
+export type Selection =
+  | { kind: 'none' }
+  | { kind: 'node'; id: string }
+  | { kind: 'edge'; index: number }
+  | { kind: 'container'; id: string };
+
+export const selection = writable<Selection>({ kind: 'none' });
+
+// UI状態（左ナビ開閉・アコーディオンの開閉など）
+export const ui = writable({
+  leftCollapsed: false,
+  rightCollapsed: false,
+  accordion: { containers: true, classes: true, sqlTables: true, nodes: true, edges: false }
+});
+</file>
+
+<file path="src/lib/index.ts">
+// place files you want to import through the `$lib` alias in this folder.
+</file>
+
+<file path="src/routes/api/[...path]/+server.ts">
+import type { RequestHandler } from '@sveltejs/kit';
+
+export const GET: RequestHandler = (e) => forward(e);
+export const POST: RequestHandler = (e) => forward(e);
+export const PUT: RequestHandler = (e) => forward(e);
+export const DELETE: RequestHandler = (e) => forward(e);
+export const PATCH: RequestHandler = (e) => forward(e);
+export const OPTIONS: RequestHandler = (e) => forward(e);
+
+const forward: RequestHandler = async ({ request, url, platform }) => {
+  if (!platform?.env?.API) {
+    return new Response(
+      JSON.stringify({ error: 'Service binding "API" not available' }),
+      { status: 500, headers: { 'content-type': 'application/json' } }
+    );
+  }
+
+  // /api を含む元のパス＋クエリをそのまま使う
+  const upstream = new URL(url.pathname + url.search, 'http://internal');
+
+  // request を init に渡すと、method/headers/body を丸ごと引き継いだ Request が作られる
+  // （※ 事前に request.body を読まないこと。読んだらストリームが消費されます）
+  return platform.env.API.fetch(new Request(upstream, request));
+};
+</file>
+
+<file path="src/routes/+layout.svelte">
+<script>
+	import '@shoelace-style/shoelace/dist/themes/light.css';
+	import { onMount } from 'svelte';
+	import { browser } from '$app/environment';
+	onMount(async () => {
+		if (!browser) return;
+		await Promise.all([
+			import('@shoelace-style/shoelace/dist/components/button/button.js'),
+			import('@shoelace-style/shoelace/dist/components/dialog/dialog.js'),
+			import('@shoelace-style/shoelace/dist/components/divider/divider.js'),
+			import('@shoelace-style/shoelace/dist/components/icon/icon.js'),
+			import('@shoelace-style/shoelace/dist/components/icon-button/icon-button.js'),
+			import('@shoelace-style/shoelace/dist/components/input/input.js'),
+			import('@shoelace-style/shoelace/dist/components/menu/menu.js'),
+			import('@shoelace-style/shoelace/dist/components/menu-item/menu-item.js'),
+			import('@shoelace-style/shoelace/dist/components/menu-label/menu-label.js'),
+			import('@shoelace-style/shoelace/dist/components/option/option.js'),
+			import('@shoelace-style/shoelace/dist/components/select/select.js'),
+			import('@shoelace-style/shoelace/dist/components/tree/tree.js'),
+			import('@shoelace-style/shoelace/dist/components/tree-item/tree-item.js')
+		]);
+	});
+
+	import { registerIconLibrary } from '@shoelace-style/shoelace/dist/utilities/icon-library.js';
+
+	// デフォルトは Bootstrap Icons を指すように
+	registerIconLibrary('default', {
+		resolver: (name) => `https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/icons/${name}.svg`,
+		mutator: (svg) => svg.setAttribute('fill', 'currentColor')
+	});
+
+	// Heroicons（v2）アウトライン
+	registerIconLibrary('heroicons', {
+		resolver: (name) => `https://cdn.jsdelivr.net/npm/heroicons@2.1.1/24/outline/${name}.svg`,
+		mutator: (svg) => svg.setAttribute('fill', 'currentColor')
+	});
+
+	// （必要なら）Heroicons ソリッドも
+	registerIconLibrary('heroicons-solid', {
+		resolver: (name) => `https://cdn.jsdelivr.net/npm/heroicons@2.1.1/24/solid/${name}.svg`,
+		mutator: (svg) => svg.setAttribute('fill', 'currentColor')
+	});
+</script>
+
+<slot />
+
+<style>
+	:global(html, body, #svelte) {
+		height: 100%;
+		margin: 0;
+		overflow: hidden;
+		background: #f8fafc;
+	}
+</style>
+</file>
+
+<file path="src/routes/+page.svelte">
+<!-- apps/ui/src/routes/+page.svelte （該当部分のみ） -->
+<script lang="ts">
+	import Header from '$lib/components/layout/Header.svelte';
+	import NavBar from '$lib/components/layout/NavBar.svelte';
+	import SidebarLeft from '$lib/components/panels/SidebarLeft.svelte';
+	import SidebarRight from '$lib/components/panels/SidebarRight.svelte';
+	import EditorCanvas from '$lib/components/canvas/EditorCanvas.svelte';
+	import { ui } from '$lib/state/selection.store';
+
+	let activeTab: 'edit' | 'src' = 'edit';
+</script>
+
+<div class="page">
+	<header class="top"><Header /></header>
+	<nav class="nav"><NavBar bind:activeTab /></nav>
+
+	<!-- ↓ CSS 変数で左右の列幅を指定。右は畳んでも 20px 残す -->
+	<main
+		class="main"
+		style={`--left-col:${$ui.leftCollapsed ? '48px' : '254px'}; --right-col:${$ui.rightCollapsed ? '48px' : '254px'};`}
+	>
+		<aside class="left"><SidebarLeft /></aside>
+		<section class="center"><EditorCanvas {activeTab} /></section>
+		<aside class="right"><SidebarRight /></aside>
+	</main>
+</div>
+
+<style>
+	.page {
+		height: 100%;
+		display: grid;
+		grid-template-rows: 48px 36px 1fr;
+	}
+	.top {
+		border-bottom: 1px solid #e5e7eb;
+		background: #fff;
+	}
+	.nav {
+		border-bottom: 1px solid #e5e7eb;
+		background: #fff;
+	}
+	.main {
+    --left-col: 254px;
+		height: 100%;
+		display: grid;
+		grid-template-columns: var(--left-col, 220px) 1fr var(--right-col, 320px);
+		gap: 12px;
+		padding: 12px;
+		overflow: hidden; /* 画面全体の縦スクロールは出さない */
+	}
+	.left,
+	.right,
+	.center {
+		overflow: hidden;
+	} /* 各パネル内で縦スクロールさせる */
+</style>
+</file>
+
+<file path="src/routes/page.svelte.spec.ts">
+import { page } from '@vitest/browser/context';
+import { describe, expect, it } from 'vitest';
+import { render } from 'vitest-browser-svelte';
+import Page from './+page.svelte';
+
+describe('/+page.svelte', () => {
+	it('should render h1', async () => {
+		render(Page);
+
+		const heading = page.getByRole('heading', { level: 1 });
+		await expect.element(heading).toBeInTheDocument();
+	});
+});
+</file>
+
+<file path="src/app.d.ts">
+// See https://svelte.dev/docs/kit/types#app.d.ts
+// for information about these interfaces
+declare global {
+	namespace App {
+        interface Platform {
+            env: Env
+            cf: CfProperties
+            ctx: ExecutionContext
+        }
+    }
+}
+
+export {};
+</file>
+
+<file path="src/app.html">
+<!doctype html>
+<html lang="en">
+	<head>
+		<meta charset="utf-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1" />
+		%sveltekit.head%
+	</head>
+	<body data-sveltekit-preload-data="hover">
+		<div style="display: contents">%sveltekit.body%</div>
+	</body>
+</html>
+</file>
+
+<file path="src/demo.spec.ts">
+import { describe, it, expect } from 'vitest';
+
+describe('sum test', () => {
+	it('adds 1 + 2 to equal 3', () => {
+		expect(1 + 2).toBe(3);
+	});
+});
+</file>
+
+</files>
